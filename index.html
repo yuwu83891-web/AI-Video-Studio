@@ -2,34 +2,50 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
 <title>AI Video Studio｜智能视频创作工作台</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#131b31;--line:#263451;--muted:#93a2bd;--text:#eef3ff;--blue:#6d8cff;--cyan:#54d6df}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1d2b55 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:34px}.brand{font-weight:800;font-size:20px;letter-spacing:.3px}.brand span{color:var(--cyan)}.tag{font-size:12px;color:#b9c8e8;border:1px solid var(--line);border-radius:30px;padding:5px 11px}
-.hero{margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:9px 0}.hero p{color:var(--muted);margin:0;max-width:680px}
-.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{background:linear-gradient(145deg,rgba(24,35,62,.96),rgba(16,24,44,.96));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 16px 45px #0002}.panel h2{font-size:17px;margin:0 0 14px}.hint{color:var(--muted);font-size:13px;margin:-7px 0 13px}textarea,select,input{width:100%;background:#0b1327;border:1px solid #2b3b5e;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}textarea{min-height:230px;resize:vertical}textarea:focus,select:focus{border-color:var(--blue)}.row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:750;cursor:pointer;background:linear-gradient(110deg,var(--blue),#7d65e8);color:white}.btn.secondary{background:#202d4a;border:1px solid #34466c}.btn:active{transform:translateY(1px)}.result{min-height:190px;color:#cbd6ed}.empty{color:#7f90b0;padding:25px 4px;text-align:center}.scene{border:1px solid #2b3a5a;background:#0d162b;border-radius:12px;padding:13px;margin:10px 0}.scene b{color:#9db3ff}.scene p{margin:6px 0;color:#d4def2}.scene small{color:#91a2c2}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.foot{color:#7182a2;font-size:12px;text-align:center;margin-top:25px}.notice{font-size:12px;color:#9eb0cf;margin-top:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:20px 14px}.top{margin-bottom:25px}}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131d34;--line:#293958;--muted:#9aa9c3;--text:#eef3ff;--blue:#7894ff;--cyan:#55d9df;--good:#7ed9ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#20315c 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:24px 18px 55px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}.brand{font-weight:850;font-size:19px;letter-spacing:.4px}.brand span{color:var(--cyan)}.tag{font-size:12px;color:#c3d0ec;border:1px solid var(--line);border-radius:30px;padding:5px 11px}
+.hero{margin-bottom:24px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.2;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:720px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.panel{background:linear-gradient(145deg,rgba(24,36,64,.97),rgba(15,24,44,.97));border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 16px 45px #0002}.panel h2{font-size:16px;margin:0 0 5px}.hint{color:var(--muted);font-size:12px;margin:0 0 14px}
+label{display:block;color:#c5d2e9;font-size:12px;font-weight:700;margin:11px 0 6px}textarea,select,input{width:100%;background:#0b1429;border:1px solid #304263;color:var(--text);border-radius:10px;padding:11px;font:inherit;outline:none}textarea{min-height:205px;resize:vertical}textarea:focus,select:focus,input:focus{border-color:var(--blue)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer;background:linear-gradient(110deg,var(--blue),#8069e9);color:white}.btn.secondary{background:#202f4d;border:1px solid #3a4d73}.btn:disabled{opacity:.45;cursor:not-allowed}.status{font-size:12px;color:var(--good);min-height:20px;margin-top:8px}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.count{font-size:12px;color:#aabbe0}.scene{border:1px solid #2d3e60;background:#0d172d;border-radius:12px;padding:13px;margin:10px 0}.scene-top{display:flex;justify-content:space-between;gap:8px;color:#a9bcff;font-weight:800;font-size:13px}.scene p{margin:7px 0;color:#e0e8f7;white-space:pre-wrap}.scene small{color:#92a6c9}.prompt{font-size:13px;color:#c3d2ee;border-top:1px solid #263653;padding-top:8px;margin-top:8px!important}.empty{color:#8193b3;padding:34px 5px;text-align:center}.tips{border:1px solid #344565;background:#111d35;border-radius:11px;padding:11px;color:#aebfdd;font-size:12px;margin-top:13px}.foot{color:#7486a8;font-size:12px;text-align:center;margin-top:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding:18px 12px 40px}.top{margin-bottom:24px}.panel{padding:15px}.fields{gap:8px}}
 </style></head>
 <body><main class="wrap">
-<header class="top"><div class="brand">✦ AI <span>VIDEO</span> STUDIO</div><div class="tag">创作工作台 · 预览版</div></header>
-<section class="hero"><div class="eyebrow">YOUR STORY, YOUR MOVIE</div><h1>把一个故事，变成一部短片。</h1><p>输入剧本，快速拆解镜头，并生成可用于 AI 视频平台的画面提示词。让创作从灵感开始。</p></section>
-<div class="grid">
-<section class="panel"><h2>① 输入你的故事</h2><p class="hint">粘贴剧本、故事梗概或一段旁白。建议按段落分开。</p>
-<textarea id="script" placeholder="例如：夜深了，古老村庄下起大雨。一个年轻书生提着灯笼走进荒废的祠堂……"></textarea>
-<div class="row"><select id="style"><option>中式悬疑电影感</option><option>国风动漫</option><option>现实主义电影</option><option>奇幻史诗</option><option>温暖治愈</option></select><select id="ratio"><option>9:16 竖屏短视频</option><option>16:9 横屏电影</option><option>1:1 方形画面</option></select></div>
-<div class="actions"><button class="btn" id="make">生成分镜与提示词</button><button class="btn secondary" id="demo">填入示例剧本</button></div>
-<div class="notice">提示：目前为创作辅助原型，不会直接调用视频生成服务。</div></section>
-<section class="panel"><h2>② 分镜创作结果</h2><p class="hint">生成后可复制提示词，粘贴到你使用的 AI 视频平台。</p><div id="result" class="result"><div class="empty">✧<br>你的分镜将在这里出现</div></div><div class="actions"><button class="btn secondary" id="copy" disabled>复制全部提示词</button></div></section>
+<header class="top"><div class="brand">✦ AI <span>VIDEO</span> STUDIO</div><div class="tag">创作工作台 · V2</div></header>
+<section class="hero"><div class="eyebrow">YOUR STORY, YOUR MOVIE</div><h1>把一个故事，变成一部短片。</h1><p>从剧本到分镜，再到可用于 AI 视频平台的镜头提示词。你的创作项目会自动保存在当前设备。</p></section>
+<div class="layout">
+<section class="panel"><h2>① 剧本与镜头设置</h2><p class="hint">粘贴故事、旁白或剧本。建议每个镜头单独一行。</p>
+<label for="script">剧本内容</label><textarea id="script" placeholder="例如：夜深了，古老村庄下起大雨。&#10;一个年轻书生提着灯笼走进荒废的祠堂。&#10;祠堂深处忽然传来敲门声。"></textarea>
+<div class="fields"><div><label for="style">画面风格</label><select id="style"><option>中式悬疑电影感</option><option>国风动漫</option><option>现实主义电影</option><option>奇幻史诗</option><option>温暖治愈</option><option>赛博朋克</option></select></div><div><label for="ratio">画面比例</label><select id="ratio"><option>9:16 竖屏短视频</option><option>16:9 横屏电影</option><option>1:1 方形画面</option></select></div><div><label for="duration">单镜头时长</label><select id="duration"><option value="4">4 秒</option><option value="5" selected>5 秒</option><option value="6">6 秒</option><option value="8">8 秒</option></select></div><div><label for="camera">镜头运动</label><select id="camera"><option>缓慢推进镜头</option><option>平稳横向移动</option><option>轻微环绕主体</option><option>固定机位</option><option>由远及近拉近</option><option>跟随人物移动</option></select></div></div>
+<div class="btns"><button class="btn" id="make">生成分镜与提示词</button><button class="btn secondary" id="demo">载入示例剧本</button><button class="btn secondary" id="clear">清空</button></div><div class="status" id="status" aria-live="polite">项目自动保存已开启</div>
+<div class="tips">说明：当前版本在浏览器本地完成分镜整理与提示词生成，不会上传你的剧本；尚未连接外部 AI 模型或视频生成服务。</div></section>
+<section class="panel"><div class="result-head"><div><h2>② 分镜创作结果</h2><p class="hint">生成后可复制单个镜头或导出全部提示词。</p></div><div class="count" id="count">0 个镜头</div></div><div id="result" class="empty">✧<br>你的分镜将在这里出现</div><div class="btns"><button class="btn secondary" id="copy" disabled>复制全部提示词</button><button class="btn secondary" id="export" disabled>导出 TXT 文件</button></div></section>
 </div><div class="foot">AI Video Studio · 让创意开始流动</div>
 </main>
 <script>
-const $=id=>document.getElementById(id);let output='';
-$('demo').onclick=()=>$('script').value='夜深了，古老村庄下起大雨。\n一个年轻书生提着灯笼，独自走进荒废的祠堂。\n祠堂深处忽然传来一阵轻轻的敲门声，书生缓缓回头。\n烛火熄灭，黑暗中出现一双泛着微光的眼睛。';
-$('make').onclick=()=>{const raw=$('script').value.trim();if(!raw){$('result').innerHTML='<div class="empty">请先输入一段剧本，再点击生成。</div>';return}
-const parts=raw.split(/[\n。！？!?；;]+/).map(x=>x.trim()).filter(x=>x.length>3);const scenes=parts.length?parts:[raw];const style=$('style').value,ratio=$('ratio').value;
-output=scenes.map((s,i)=>'镜头 '+(i+1)+'\n内容：'+s+'\nAI视频提示词：'+style+'，'+s+'。电影级构图，细腻光影，画面自然连贯，主体清晰，镜头运动舒缓，'+ratio+'，高质量画面。').join('\n\n');
-$('result').innerHTML=scenes.map((s,i)=>'<div class="scene"><b>镜头 '+(i+1)+'</b><p>'+esc(s)+'</p><small>'+esc(style)+' · '+esc(ratio)+'</small><p>提示词：'+esc(style+'，'+s+'。电影级构图，细腻光影，画面自然连贯，主体清晰，镜头运动舒缓，'+ratio+'，高质量画面。')+'</p></div>').join('');
-$('copy').disabled=false};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(output);$('copy').textContent='已复制！';setTimeout(()=>$('copy').textContent='复制全部提示词',1600)}catch(e){$('copy').textContent='请长按选择文字复制'}};
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const $=id=>document.getElementById(id);let output='',scenes=[];
+const KEY='aivs-project-v2';
+const sample='夜深了，古老村庄下起大雨。\n一个年轻书生提着灯笼，独自走进荒废的祠堂。\n祠堂深处忽然传来一阵轻轻的敲门声，书生缓缓回头。\n烛火熄灭，黑暗中出现一双泛着微光的眼睛。';
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({script:$('script').value,style:$('style').value,ratio:$('ratio').value,duration:$('duration').value,camera:$('camera').value}));$('status').textContent='已自动保存到当前设备'}catch(e){$('status').textContent='浏览器未允许本地保存，请手动导出结果'}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;$('script').value=d.script||'';['style','ratio','duration','camera'].forEach(k=>{if(d[k])$(k).value=d[k]})}catch(e){}}
+function make(){const raw=$('script').value.trim();if(!raw){$('result').className='empty';$('result').textContent='请先输入剧本，再点击生成。';return}
+scenes=raw.split(/[\n。！？!?；;]+/).map(x=>x.trim()).filter(x=>x.length>1);if(!scenes.length)scenes=[raw];
+const style=$('style').value,ratio=$('ratio').value,duration=$('duration').value,camera=$('camera').value;
+const extras='电影级构图，细腻自然的光影层次，主体清晰，画面细节丰富，人物动作连贯，避免画面闪烁与畸变';
+output=scenes.map((s,i)=>'镜头 '+(i+1)+'｜'+duration+' 秒\n画面内容：'+s+'\n视频提示词：'+style+'，'+s+'。'+camera+'，'+extras+'，'+ratio+'。').join('\n\n');
+$('result').className='';$('result').innerHTML=scenes.map((s,i)=>'<article class="scene"><div class="scene-top"><span>镜头 '+(i+1)+'</span><span>'+duration+' 秒</span></div><p>'+esc(s)+'</p><small>'+esc(style)+' · '+esc(ratio)+' · '+esc(camera)+'</small><p class="prompt">'+esc(style+'，'+s+'。'+camera+'，'+extras+'，'+ratio+'。')+'</p></article>').join('');
+$('count').textContent=scenes.length+' 个镜头';$('copy').disabled=false;$('export').disabled=false;$('status').textContent='分镜生成完成 · '+scenes.length+' 个镜头';}
+$('demo').onclick=()=>{$('script').value=sample;save();make()};
+$('make').onclick=()=>{make();save()};
+$('clear').onclick=()=>{$('script').value='';scenes=[];output='';$('result').className='empty';$('result').textContent='已清空。输入新剧本后即可重新生成。';$('count').textContent='0 个镜头';$('copy').disabled=true;$('export').disabled=true;save()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(output);$('status').textContent='全部提示词已复制'}catch(e){$('status').textContent='复制受浏览器限制，请使用导出 TXT 功能'}};
+$('export').onclick=()=>{const blob=new Blob([output],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AI-Video-Studio-分镜提示词.txt';a.click();URL.revokeObjectURL(url);$('status').textContent='TXT 文件导出已触发'};
+['script','style','ratio','duration','camera'].forEach(k=>$(k).addEventListener('change',save));
+load();
 </script></body></html>
